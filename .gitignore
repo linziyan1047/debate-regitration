@@ -1,0 +1,9 @@
+# 辩响校园 · 思辨青春 — 报名问卷
+# 校园辩论公开赛报名系统
+
+*.pyc
+__pycache__/
+registrations.json
+bore.exe
+cloudflared.exe
+.vscode/

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「辩响校园 · 思辨青春」校园辩论公开赛 — 报名问卷</title>
+    <style>
+        :root {
+            --primary: #1A3C6E;
+            --primary-light: #2B5EA7;
+            --accent: #E8A838;
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-secondary: #5a6c7d;
+            --border: #dce3ea;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* 顶部横幅 */
+        .hero {
+            background: linear-gradient(135deg, #1A3C6E 0%, #2B5EA7 40%, #1a5276 100%);
+            color: #fff;
+            padding: 48px 24px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.06) 0%, transparent 60%);
+        }
+        .hero h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+            position: relative;
+            letter-spacing: 4px;
+        }
+        .hero .emoji-row {
+            font-size: 2em;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        /* 主体 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        .form-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 36px 40px;
+            margin-top: -20px;
+            position: relative;
+        }
+
+        /* 进度条 */
+        .progress-bar-wrap {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 6px;
+            margin-bottom: 32px;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            height: 100%;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* 分区 */
+        .section {
+            margin-bottom: 36px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section:last-of-type { border-bottom: none; }
+        .section-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(26, 60, 110, 0.1);
+            font-size: 1.1em;
+        }
+
+        /* 表单元素 */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .form-group .hint {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-left: 4px;
+        }
+        .required-star {
+            color: var(--danger);
+            font-weight: 700;
+        }
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fafbfc;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(43, 94, 167, 0.12);
+            background: #fff;
+        }
+
+        .member-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            .member-row { grid-template-columns: 1fr; }
+            .form-card { padding: 24px 20px; }
+        }
+        .member-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+        }
+        .member-card h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+
+        /* 辩题选择 */
+        .topic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .topic-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: background 0.15s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .topic-item:hover {
+            background: #f0f5fb;
+            border-color: #d0dff2;
+        }
+        .topic-item input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-light);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .topic-item .topic-text {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        .topic-item .topic-category {
+            display: inline-block;
+            font-size: 0.75em;
+            background: #e8f0fe;
+            color: #1A3C6E;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        /* 调剂提示 */
+        .info-box {
+            background: #fff9e6;
+            border-left: 4px solid var(--accent);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+            font-size: 0.9em;
+            color: #7a6218;
+            line-height: 1.6;
+        }
+        .info-box strong { color: #b8860b; }
+
+        /* 时间选择 */
+        .time-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .time-grid { grid-template-columns: 1fr; }
+        }
+        .time-day-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 20px;
+            border: 1px solid var(--border);
+        }
+        .time-day-card h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 0.95em;
+        }
+        .time-slots {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .time-slot-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9em;
+            background: #fff;
+        }
+        .time-slot-label:hover {
+            border-color: var(--primary-light);
+        }
+        .time-slot-label:has(input:checked) {
+            background: #e8f0fe;
+            border-color: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .time-slot-label input { accent-color: var(--primary-light); }
+
+        /* 按钮 */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26, 60, 110, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(26, 60, 110, 0.4);
+        }
+        .btn-reset {
+            background: #fff;
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+        .btn-reset:hover { background: #f0f2f5; }
+
+        /* 验证提示 */
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85em;
+            margin-top: 4px;
+            display: none;
+        }
+        .error-msg.show { display: block; animation: shake 0.3s ease; }
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* 提交成功 */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .success-overlay.show { display: flex; }
+        .success-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            text-align: center;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .success-icon {
+            font-size: 4em;
+            margin-bottom: 16px;
+        }
+        .success-card h2 { color: var(--success); margin-bottom: 8px; }
+        .success-card p { color: var(--text-secondary); }
+
+        /* 计数 */
+        .counter {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .counter.warn { color: var(--danger); }
+
+        /* 截止日期横幅 */
+        .deadline-banner {
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+            border: 2px solid #e74c3c;
+            border-radius: 10px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .deadline-banner .deadline-label {
+            font-weight: 700;
+            color: #c0392b;
+            font-size: 0.95em;
+        }
+        .deadline-banner .deadline-time {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+        .deadline-banner .countdown {
+            background: #e74c3c;
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        .deadline-banner.deadline-passed {
+            background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
+            border-color: #999;
+        }
+        .deadline-banner.deadline-passed .deadline-label,
+        .deadline-banner.deadline-passed .deadline-time { color: #888; }
+        .deadline-banner.deadline-passed .countdown {
+            background: #999;
+            animation: none;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.75; }
+        }
+
+        /* 截止后禁用表单 */
+        .form-disabled-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.6);
+            z-index: 10;
+            border-radius: var(--radius);
+            justify-content: center;
+            align-items: center;
+        }
+        .form-disabled-overlay.show { display: flex; }
+        .form-disabled-msg {
+            background: #fff;
+            border: 2px solid #e74c3c;
+            border-radius: 12px;
+            padding: 32px 40px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .form-disabled-msg h3 { color: #e74c3c; margin-bottom: 8px; }
+        .form-disabled-msg p { color: #666; }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部 -->
+<div class="hero">
+    <div class="emoji-row">🎤 ⚡ 🏆</div>
+    <h1>辩响校园 · 思辨青春</h1>
+    <p class="subtitle">2026年5月校园辩论公开赛｜参赛报名</p>
+</div>
+
+<!-- 表单区域 -->
+<div class="container">
+    <div class="form-card" id="formCard" style="position:relative;">
+
+        <!-- 截止日期横幅 -->
+        <div class="deadline-banner" id="deadlineBanner">
+            <div>
+                <span class="deadline-label">⏰ 报名截止时间：</span>
+                <span class="deadline-time">2026年5月25日（周一）17:00</span>
+            </div>
+            <span class="countdown" id="countdownText">计算中...</span>
+        </div>
+
+        <!-- 截止后遮罩 -->
+        <div class="form-disabled-overlay" id="formDisabledOverlay">
+            <div class="form-disabled-msg">
+                <h3>🚫 报名已截止</h3>
+                <p>问卷填写已于 2026年5月25日 17:00 截止</p>
+                <p style="margin-top:8px;font-size:0.85em;">如有疑问请联系迷因辩论社</p>
+            </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+
+        <form id="regForm" novalidate>
+
+            <!-- ===== 第一区：参赛人信息 ===== -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">👥</span> 参赛人信息（两人一组报名）
+                </div>
+
+                <div class="member-row">
+                    <!-- 队员1 -->
+                    <div class="member-card">
+                        <h4>🧑 队员一（组长）</h4>
+                        <div class="form-group">
+                            <label>姓名 <span class="required-star">*</span></label>
+                            <input type="text" id="member1Name" placeholder="请输入姓名" required>
+                            <div class="error-msg" id="errMember1Name">请填写队员一姓名</div>
+                        </div>
+                        <div class="form-group">
+                            <label>学号 <span class="required-star">*</span></label>
+                            <input type="text" id="member1Id" placeholder="请输入学号" required pattern="\d+">
+                            <div class="error-msg" id="errMember1Id">请填写正确的学号</div>
+                        </div>
+                    </div>
+
+                    <!-- 队员2 -->
+                    <div class="member-card">
+                        <h4>🧑 队员二</h4>
+                        <div class="form-group">
+                            <label>姓名 <span class="required-star">*</span></label>
+                            <input type="text" id="member2Name" placeholder="请输入姓名" required>
+                            <div class="error-msg" id="errMember2Name">请填写队员二姓名</div>
+                        </div>
+                        <div class="form-group">
+                            <label>学号 <span class="required-star">*</span></label>
+                            <input type="text" id="member2Id" placeholder="请输入学号" required pattern="\d+">
+                            <div class="error-msg" id="errMember2Id">请填写正确的学号</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 第二区：意向辩题 ===== -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">📋</span> 意向辩题（至少选3个）
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 4px;">
+                    请从以下辩题库中选择您希望打的辩题，<strong>至少选3个</strong>。
+                </p>
+                <p class="counter" id="topicCounter">已选：<span id="topicCount">0</span> / 至少3个</p>
+                <div class="error-msg" id="errTopics">请至少选择3个意向辩题</div>
+
+                <div class="topic-list" id="preferTopicList">
+                    <!-- JS动态生成 -->
+                </div>
+
+                <!-- 调剂说明 -->
+                <div class="info-box">
+                    ⚠️ <strong>辩题调剂说明：</strong>若某一辩题报名人数不匹配（无法组成对阵双方），
+                    主办方将根据<strong>报名先后顺序</strong>进行辩题调剂——先报名的队伍其意向辩题将被优先满足，
+                    后报名的队伍可能被调剂到其他意向辩题或避雷辩题之外的题目。请务必认真选择意向与避雷辩题！
+                </div>
+            </div>
+
+            <!-- ===== 第三区：避雷辩题 ===== -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">🚫</span> 避雷辩题 <span class="hint">（选填，可选多个）</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 10px;">
+                    请选择您<strong>不想打</strong>的辩题。在调剂时，主办方会尽量避开您标记的辩题。
+                </p>
+                <p class="counter" id="avoidCounter">已选：<span id="avoidCount">0</span></p>
+                <div class="topic-list" id="avoidTopicList">
+                    <!-- JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- ===== 第四区：时间选择 ===== -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">📅</span> 有空时间（可多选）
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9em; margin-bottom: 14px;">
+                    请勾选您相对有空的时间段。比赛时间为<strong>5月30日—31日</strong>，分上午/下午/晚上三个时段。
+                </p>
+                <div class="error-msg" id="errTime">请至少选择一个有空时间段</div>
+
+                <div class="time-grid">
+                    <!-- 30号 -->
+                    <div class="time-day-card">
+                        <h4>📅 5月30日（周六）</h4>
+                        <div class="time-slots">
+                            <label class="time-slot-label">
+                                <input type="checkbox" name="timeSlot" value="30-上午"> ☀️ 上午
+                            </label>
+                            <label class="time-slot-label">
+                                <input type="checkbox" name="timeSlot" value="30-下午"> 🌤 下午
+                            </label>
+                            <label class="time-slot-label">
+                                <input type="checkbox" name="timeSlot" value="30-晚上"> 🌙 晚上
+                            </label>
+                        </div>
+                    </div>
+                    <!-- 31号 -->
+                    <div class="time-day-card">
+                        <h4>📅 5月31日（周日）</h4>
+                        <div class="time-slots">
+                            <label class="time-slot-label">
+                                <input type="checkbox" name="timeSlot" value="31-上午"> ☀️ 上午
+                            </label>
+                            <label class="time-slot-label">
+                                <input type="checkbox" name="timeSlot" value="31-下午"> 🌤 下午
+                            </label>
+                            <label class="time-slot-label">
+                                <input type="checkbox" name="timeSlot" value="31-晚上"> 🌙 晚上
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 按钮 -->
+            <div class="btn-row">
+                <button type="button" class="btn btn-reset" onclick="resetForm()">🔄 重新填写</button>
+                <button type="submit" class="btn btn-primary">✅ 提交报名</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        🏛 迷因辩论社 · 「辩响校园 · 思辨青春」2026年5月校园辩论公开赛
+    </div>
+</div>
+
+<!-- 提交成功弹窗 -->
+<div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+        <div class="success-icon">🎉</div>
+        <h2>报名提交成功！</h2>
+        <p>您的报名信息已记录，请留意后续通知。</p>
+        <p style="font-size:0.85em;margin-top:12px;color:#999;">
+            提交时间：<span id="submitTime"></span>
+        </p>
+        <button class="btn btn-primary" style="margin-top:20px;" onclick="closeSuccess()">确 定</button>
+    </div>
+</div>
+
+<script>
+// ========================
+// 截止日期逻辑
+// ========================
+const DEADLINE = new Date('2026-05-25T17:00:00+08:00');
+
+function updateDeadline() {
+    const now = new Date();
+    const diff = DEADLINE - now;
+    const banner = document.getElementById('deadlineBanner');
+    const countdown = document.getElementById('countdownText');
+    const overlay = document.getElementById('formDisabledOverlay');
+    const submitBtn = document.querySelector('.btn-primary');
+
+    if (diff <= 0) {
+        // 已截止
+        countdown.textContent = '已截止';
+        banner.classList.add('deadline-passed');
+        overlay.classList.add('show');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.5';
+            submitBtn.style.cursor = 'not-allowed';
+            submitBtn.textContent = '🔒 报名已截止';
+        }
+        // 禁用所有表单元素
+        document.querySelectorAll('#regForm input, #regForm button[type="submit"]').forEach(el => {
+            el.disabled = true;
+        });
+        return;
+    }
+
+    // 计算剩余时间
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    let text = '';
+    if (days > 0) {
+        text = `⏳ 还剩 ${days} 天 ${hours} 小时`;
+    } else if (hours > 0) {
+        text = `⏳ 还剩 ${hours} 小时 ${minutes} 分钟`;
+    } else {
+        text = `⚠️ 仅剩 ${minutes} 分 ${seconds} 秒`;
+    }
+    countdown.textContent = text;
+
+    // 最后1小时变红闪烁
+    if (diff < 60 * 60 * 1000) {
+        countdown.style.animation = 'pulse 1s infinite';
+    }
+}
+
+// 每秒更新倒计时
+updateDeadline();
+setInterval(updateDeadline, 1000);
+
+// ========================
+// 辩题数据（来自校园辩论公开赛题库.社团提供版.xlsx）
+// ========================
+const DEBATE_TOPICS = [
+    { id: "T01", topic: "磕cp的热潮折射出年轻人对爱情更深的信仰 / 怀疑" },
+    { id: "T02", topic: "当代社会要 / 不要遵循幸福者退让原则" },
+    { id: "T03", topic: "树立边界是为了留住 / 疏远关系" },
+    { id: "T04", topic: "大学该 / 不该参加辩论社" },
+    { id: "T05", topic: "辩论促进 / 阻碍实际问题的发展" },
+    { id: "T06", topic: "生活更需要善辩 / 务实" },
+    { id: "T07", topic: "网易 / 腾讯的游戏付费模式更好" },
+    { id: "T08", topic: "zontix / jackeylove长得更帅" },
+    { id: "T09", topic: "英雄联盟职业联赛应该 / 不应该在美洲赛区开放一级战队博彩品牌赞助" },
+    { id: "T10", topic: "与其读别人的故事，不如写自己的故事 / 与其写自己的故事，不如读别人的故事" },
+    { id: "T11", topic: "反恐精英 / 英雄联盟是世界第一电竞项目" },
+    { id: "T12", topic: "\"奶龙\"是 / 不是当今年轻人的精神解药" },
+    { id: "T13", topic: "爱情中铭记 / 遗忘更可贵" },
+    { id: "T14", topic: "谈一场花束般的恋爱更是一种遗憾 / 圆满" },
+    { id: "T15", topic: "痛彻心扉的感情应该淡忘 / 铭记" },
+    { id: "T16", topic: "\"恋爱脑\"错了 / 没错" },
+    { id: "T17", topic: "\"厌蠢\"错了 / 没错" },
+    { id: "T18", topic: "性多样文化利于 / 不利于减轻性别刻板印象" },
+    { id: "T19", topic: "缺爱 / 不缺爱的人更懂得如何爱人" },
+    { id: "T20", topic: "性与爱能 / 不能区分" },
+    { id: "T21", topic: "坚持追求真爱是 / 不是理智的行为" },
+    { id: "T22", topic: "从来没有在一起更遗憾 / 最终没有在一起更遗憾" },
+    { id: "T23", topic: "国宝级文物更应在地方博物院 / 国家博物馆保存" },
+    { id: "T24", topic: "被同化 / 排斥更可怕" },
+    { id: "T25", topic: "情敌是敌人 / 同好" },
+    { id: "T26", topic: "性暴露后，更应该吃避孕药 / 阻断药" },
+    { id: "T27", topic: "柳智敏 / 张元英是五女一" },
+    { id: "T28", topic: "高校应该 / 不应该设立\"世界杯假\"" },
+    { id: "T29", topic: "有时光机之后，更想要回到过去 / 去往未来" },
+];
+
+// ========================
+// 动态生成辩题列表
+// ========================
+function buildTopicList(containerId, checkboxName, topics) {
+    const container = document.getElementById(containerId);
+    topics.forEach((t, i) => {
+        const div = document.createElement('div');
+        div.className = 'topic-item';
+        div.innerHTML = `
+            <input type="checkbox" name="${checkboxName}" value="${t.id}" id="${checkboxName}_${t.id}"
+                   data-topic-id="${t.id}" data-topic-text="${t.topic}">
+            <label for="${checkboxName}_${t.id}" class="topic-text">
+                <strong>${i + 1}.</strong> ${t.topic}${t.category ? ` <span class="topic-category">${t.category}</span>` : ''}
+            </label>
+        `;
+        container.appendChild(div);
+    });
+}
+
+buildTopicList('preferTopicList', 'preferTopic', DEBATE_TOPICS);
+buildTopicList('avoidTopicList', 'avoidTopic', DEBATE_TOPICS);
+
+// ========================
+// 计数与验证
+// ========================
+const preferCheckboxes = document.querySelectorAll('input[name="preferTopic"]');
+const avoidCheckboxes = document.querySelectorAll('input[name="avoidTopic"]');
+const timeCheckboxes = document.querySelectorAll('input[name="timeSlot"]');
+
+function updateCounters() {
+    const preferCount = document.querySelectorAll('input[name="preferTopic"]:checked').length;
+    const avoidCount = document.querySelectorAll('input[name="avoidTopic"]:checked').length;
+
+    document.getElementById('topicCount').textContent = preferCount;
+    document.getElementById('avoidCount').textContent = avoidCount;
+
+    const tc = document.getElementById('topicCounter');
+    if (preferCount < 3 && preferCount > 0) {
+        tc.classList.add('warn');
+    } else {
+        tc.classList.remove('warn');
+    }
+}
+
+// 互斥：同一个辩题不能同时是"意向"和"避雷"
+function handleMutualExclusion(changedCheckbox, oppositeName) {
+    if (!changedCheckbox.checked) return;
+    const oppositeCheckbox = document.querySelector(`input[name="${oppositeName}"][value="${changedCheckbox.value}"]`);
+    if (oppositeCheckbox && oppositeCheckbox.checked) {
+        oppositeCheckbox.checked = false;
+    }
+}
+
+preferCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+        handleMutualExclusion(cb, 'avoidTopic');
+        updateCounters();
+        updateProgress();
+    });
+});
+
+avoidCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+        handleMutualExclusion(cb, 'preferTopic');
+        updateCounters();
+        updateProgress();
+    });
+});
+
+timeCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => updateProgress());
+});
+
+// 表单字段实时更新进度
+document.querySelectorAll('#regForm input[type="text"]').forEach(input => {
+    input.addEventListener('input', () => updateProgress());
+});
+
+function updateProgress() {
+    let filled = 0;
+    const total = 6; // 4个文本字段 + 意向辩题 + 时间
+
+    if (document.getElementById('member1Name').value.trim()) filled++;
+    if (document.getElementById('member1Id').value.trim()) filled++;
+    if (document.getElementById('member2Name').value.trim()) filled++;
+    if (document.getElementById('member2Id').value.trim()) filled++;
+
+    const preferCount = document.querySelectorAll('input[name="preferTopic"]:checked').length;
+    if (preferCount >= 3) filled++;
+
+    const timeCount = document.querySelectorAll('input[name="timeSlot"]:checked').length;
+    if (timeCount >= 1) filled++;
+
+    const pct = Math.round((filled / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+}
+
+// ========================
+// 表单提交
+// ========================
+document.getElementById('regForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // 清除错误
+    document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+    let hasError = false;
+
+    // 验证姓名
+    const m1Name = document.getElementById('member1Name').value.trim();
+    const m2Name = document.getElementById('member2Name').value.trim();
+    if (!m1Name) {
+        document.getElementById('errMember1Name').classList.add('show');
+        hasError = true;
+    }
+    if (!m2Name) {
+        document.getElementById('errMember2Name').classList.add('show');
+        hasError = true;
+    }
+
+    // 验证学号
+    const m1Id = document.getElementById('member1Id').value.trim();
+    const m2Id = document.getElementById('member2Id').value.trim();
+    if (!m1Id || !/^\d+$/.test(m1Id)) {
+        document.getElementById('errMember1Id').classList.add('show');
+        hasError = true;
+    }
+    if (!m2Id || !/^\d+$/.test(m2Id)) {
+        document.getElementById('errMember2Id').classList.add('show');
+        hasError = true;
+    }
+
+    // 同一人不能报两次
+    if (m1Id && m2Id && m1Id === m2Id) {
+        document.getElementById('errMember2Id').textContent = '两名队员学号不能相同';
+        document.getElementById('errMember2Id').classList.add('show');
+        hasError = true;
+    } else {
+        document.getElementById('errMember2Id').textContent = '请填写正确的学号';
+    }
+
+    // 验证意向辩题 >= 3
+    const preferChecked = document.querySelectorAll('input[name="preferTopic"]:checked');
+    if (preferChecked.length < 3) {
+        document.getElementById('errTopics').classList.add('show');
+        hasError = true;
+    }
+
+    // 验证时间 >= 1
+    const timeChecked = document.querySelectorAll('input[name="timeSlot"]:checked');
+    if (timeChecked.length === 0) {
+        document.getElementById('errTime').classList.add('show');
+        hasError = true;
+    }
+
+    if (hasError) {
+        // 滚动到第一个错误
+        const firstError = document.querySelector('.error-msg.show');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
+
+    // 收集数据
+    const data = {
+        member1: { name: m1Name, studentId: m1Id },
+        member2: { name: m2Name, studentId: m2Id },
+        preferTopics: Array.from(preferChecked).map(cb => ({
+            id: cb.value,
+            topic: cb.dataset.topicText
+        })),
+        avoidTopics: Array.from(document.querySelectorAll('input[name="avoidTopic"]:checked')).map(cb => ({
+            id: cb.value,
+            topic: cb.dataset.topicText
+        })),
+        timeSlots: Array.from(timeChecked).map(cb => cb.value),
+    };
+
+    // 发送到后端
+    try {
+        const resp = await fetch('/api/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+
+        if (resp.ok) {
+            const now = new Date();
+            document.getElementById('submitTime').textContent =
+                now.getFullYear() + '-' +
+                String(now.getMonth()+1).padStart(2,'0') + '-' +
+                String(now.getDate()).padStart(2,'0') + ' ' +
+                String(now.getHours()).padStart(2,'0') + ':' +
+                String(now.getMinutes()).padStart(2,'0') + ':' +
+                String(now.getSeconds()).padStart(2,'0');
+            document.getElementById('successOverlay').classList.add('show');
+            updateProgress();
+        } else {
+            const err = await resp.json();
+            alert('提交失败：' + (err.message || '未知错误，请稍后重试'));
+        }
+    } catch (err) {
+        alert('网络错误：无法连接到服务器，请确认服务器已启动。\n\n错误详情：' + err.message);
+    }
+});
+
+// ========================
+// 工具函数
+// ========================
+function resetForm() {
+    if (confirm('确定要清空所有已填写内容吗？此操作不可恢复。')) {
+        document.getElementById('regForm').reset();
+        document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+        updateCounters();
+        updateProgress();
+    }
+}
+
+function closeSuccess() {
+    document.getElementById('successOverlay').classList.remove('show');
+}
+
+// 初始化
+updateCounters();
+updateProgress();
+</script>
+
+</body>
+</html>
